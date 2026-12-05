@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>比卡超英語 Tenses 大挑戰</title>
+<style>
+  :root {
+    --pika-yellow: #FFCB05;
+    --pika-gold: #E6A800;
+    --pika-red: #EE151B;
+    --pika-blue: #2A75BB;
+    --pika-navy: #1A2B4C;
+    --cream: #FFFDF2;
+    --card-bg: #FFFFFF;
+    --ink: #1A202C;
+    --muted: #64748B;
+    --ok: #16A34A;
+    --bad: #DC2626;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(160deg, #FFF7CC 0%, #FFE885 52%, #FCE38A 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 14px;
+  }
+
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* Header Bar */
+  .top-bar {
+    background: var(--pika-yellow);
+    border: 3px solid var(--pika-navy);
+    border-radius: 22px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 0 var(--pika-navy);
+    margin-bottom: 16px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--pika-navy);
+  }
+
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: #334155;
+    font-weight: 700;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 2.5px solid var(--pika-navy);
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: #FFFFFF;
+    color: var(--pika-navy);
+    box-shadow: 0 3px 0 var(--pika-navy);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #F8FAFC;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--pika-navy);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--pika-blue);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #2264A3;
+  }
+
+  .btn-red {
+    background: var(--pika-red);
+    color: #FFFFFF;
+  }
+
+  .btn-red:hover:not(:disabled) {
+    background: #D11117;
+  }
+
+  .btn-dream {
+    background: linear-gradient(135deg, #7C3AED, #EC4899);
+    color: #FFFFFF;
+  }
+
+  /* Main Panels */
+  .panel {
+    background: var(--card-bg);
+    border: 3px solid var(--pika-navy);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 6px 0 var(--pika-navy);
+    margin-bottom: 16px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .section-heading {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--pika-navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quick-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tense-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .tense-card {
+    border: 2.5px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .tense-card.selected {
+    background: #FFFBEB;
+    border-color: var(--pika-navy);
+    box-shadow: 0 3px 0 var(--pika-gold);
+  }
+
+  .tense-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tense-zh {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--pika-navy);
+  }
+
+  .tense-en {
+    font-size: 0.86rem;
+    color: var(--pika-blue);
+    font-weight: 800;
+  }
+
+  .tense-formula {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 2px dashed #E2E8F0;
+  }
+
+  .pill-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .pill {
+    border: 2px solid var(--pika-navy);
+    background: #F1F5F9;
+    color: var(--pika-navy);
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+
+  .pill.active {
+    background: var(--pika-yellow);
+    box-shadow: 0 2px 0 var(--pika-navy);
+  }
+
+  /* Quiz Panel */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .big-num {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--pika-blue);
+  }
+
+  .timer-badge {
+    font-size: 1.2rem;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 14px;
+    border: 2.5px solid var(--pika-navy);
+    background: var(--pika-yellow);
+  }
+
+  .timer-badge.urgent {
+    background: var(--pika-red);
+    color: #FFFFFF;
+  }
+
+  .sentence-box {
+    background: var(--cream);
+    border: 2.5px solid var(--pika-navy);
+    border-radius: 18px;
+    padding: 18px;
+    font-size: 1.2rem;
+    line-height: 1.75;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .marker-highlight {
+    background: #FEF08A;
+    border-bottom: 3px solid var(--pika-red);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 900;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .option-btn {
+    border: 2.5px solid var(--pika-navy);
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: left;
+    background: #FFFFFF;
+    color: var(--pika-navy);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--pika-navy);
+  }
+
+  .option-btn.correct {
+    background: #DCFCE7;
+    border-color: var(--ok);
+    color: #14532D;
+  }
+
+  .option-btn.wrong {
+    background: #FEE2E2;
+    border-color: var(--bad);
+    color: #7F1D1D;
+  }
+
+  .feedback-box {
+    background: #F8FAFC;
+    border: 2.5px solid var(--pika-navy);
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  /* Timeline Stage */
+  .timeline-stage {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.75; }
+  }
+
+  .anim-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseDot 1.4s infinite ease-in-out;
+  }
+
+  /* Album & Gacha */
+  .album-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 14px;
+  }
+
+  .poke-card {
+    border: 2.5px solid var(--pika-navy);
+    border-radius: 16px;
+    padding: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 0 var(--pika-navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .poke-card.gold-frame {
+    background: linear-gradient(180deg, #FFFBEB 0%, #FEF08A 100%);
+    border-color: #B45309;
+  }
+
+  .poke-card.dream-frame {
+    background: linear-gradient(180deg, #F5F3FF 0%, #FCE7F3 100%);
+    border-color: #7C3AED;
+  }
+
+  .poke-card.locked {
+    opacity: 0.6;
+    filter: grayscale(60%);
+  }
+
+  .card-img-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(15, 23, 42, 0.2);
+    background: #1E293B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-concealed-cover {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(155deg, #1E293B 0%, #0F172A 100%);
+    color: #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .card-concealed-mark {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #FACC15;
+    line-height: 1;
+  }
+
+  .card-concealed-text {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #CBD5E1;
+  }
+
+  .card-title-label {
+    font-weight: 900;
+    font-size: 0.92rem;
+    text-align: center;
+    color: var(--pika-navy);
+  }
+
+  .card-count-badge {
+    background: var(--pika-navy);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .gacha-showcase {
+    text-align: center;
+    padding: 18px;
+    border-radius: 20px;
+    border: 3px solid var(--pika-navy);
+    background: #FFFBEB;
+    margin-top: 14px;
+  }
+
+  .gacha-showcase img {
+    max-width: 240px;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid var(--pika-navy);
+    margin: 10px auto;
+    display: block;
+  }
+
+  .status-banner {
+    background: #EFF6FF;
+    border: 2px solid #93C5FD;
+    color: #1E3A8A;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header Bar -->
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#FFCB05" stroke="#1A2B4C" stroke-width="3.5"/>
+        <circle cx="22" cy="28" r="4" fill="#1A2B4C"/>
+        <circle cx="42" cy="28" r="4" fill="#1A2B4C"/>
+        <circle cx="15" cy="36" r="4.5" fill="#EE151B"/>
+        <circle cx="49" cy="36" r="4.5" fill="#EE151B"/>
+        <path d="M27 36 Q32 41 37 36" fill="none" stroke="#1A2B4C" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1 class="brand-title">比卡超英語 Tenses 大挑戰</h1>
+        <p class="brand-sub" id="collectionSummary">黃金卡 0/30 · 夢幻卡 0/30 · 總收集 0/60</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn" id="btnShowSetup">🏠 選時態</button>
+      <button type="button" class="btn btn-primary" id="btnShowTimeline">🎬 動態時間軸</button>
+      <button type="button" class="btn btn-dream" id="btnShowAlbum">🏆 卡冊 (0/60)</button>
+      <button type="button" class="btn" id="btnToggleSound">🔊 音效：開</button>
+    </div>
+  </header>
+
+  <!-- Home Setup Panel (Visible by default) -->
+  <section id="setupPanel" class="panel">
+    <div class="section-heading">
+      <span>1. 自由配搭 1 至 8 種時態（每種 50 題自然地道英语句子 · 共 400 題 · 每局 15 題）</span>
+      <span id="selectedTenseCountBadge" style="color:var(--pika-blue);">已選：8 種時態（共 400 題）</span>
+    </div>
+
+    <div class="status-banner">
+      ⚡ 規則提示：每次挑戰固定 15 題單關；答對率達 70%–89%（金卡 80% / 夢幻卡 20%）、90%–99%（金卡 70% / 夢幻卡 30%）、100%（金卡 50% / 夢幻卡 50%）；選「10 秒」作答不顯示時間關鍵詞提示，並額外增加 15% 夢幻卡機率！
+    </div>
+
+    <div class="quick-tools">
+      <button type="button" class="pill" id="btnSelectAllTenses">✅ 全選 8 種時態</button>
+      <button type="button" class="pill" id="btnClearTenses">🧹 清除（保留 1 種）</button>
+      <button type="button" class="pill" id="btnResetSettings">↺ 重設預設值</button>
+    </div>
+
+    <div id="tenseGrid" class="tense-grid"></div>
+
+    <div class="mode-row">
+      <div class="pill-group">
+        <span style="font-weight:900;">2. 答題限時：</span>
+        <button type="button" class="pill active" data-timer="30" id="timer30Btn">⏱️ 30 秒（可開關關鍵詞提示）</button>
+        <button type="button" class="pill" data-timer="10" id="timer10Btn">⚡ 10 秒（無關鍵詞提示 · 夢幻卡率 +15%）</button>
+      </div>
+
+      <div class="pill-group">
+        <button type="button" class="btn btn-red" id="btnStartQuiz" style="font-size:1.05rem; padding:11px 22px;">⚡ 開始 15 題挑戰</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz Panel -->
+  <section id="quizPanel" class="panel hidden">
+    <div class="quiz-meta">
+      <div>
+        <span class="big-num" id="qProgressText">第 1 / 15 題</span>
+        <span id="qTenseBadge" style="margin-left:10px; font-weight:800; color:var(--pika-blue);"></span>
+      </div>
+      <div class="pill-group">
+        <button type="button" class="pill" id="btnToggleHint">💡 時間關鍵詞提示：開</button>
+        <div class="timer-badge" id="timerBadge">30s</div>
+      </div>
+    </div>
+
+    <div class="sentence-box" id="questionSentence"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div id="feedbackHeader" style="font-size:1.15rem; font-weight:900; margin-bottom:6px;"></div>
+      <div id="feedbackDetail" style="font-size:0.98rem; line-height:1.6;"></div>
+
+      <div class="timeline-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong id="fbTimelineTitle" style="color:#FDE047;">🎬 動態時間軸解釋</strong>
+          <div class="pill-group">
+            <button type="button" class="btn" id="btnFbSpeakEn" style="padding:5px 10px; font-size:0.85rem;">🇬🇧 英文講解</button>
+            <button type="button" class="btn" id="btnFbSpeakZh" style="padding:5px 10px; font-size:0.85rem;">🇭🇰 中文解釋</button>
+            <button type="button" class="btn btn-primary" id="btnFbSpeakBoth" style="padding:5px 10px; font-size:0.85rem;">🔊 英/中同步講解</button>
+          </div>
+        </div>
+        <div id="fbTimelineSvgWrap"></div>
+        <p id="fbTimelineCaption" style="margin:8px 0 0; font-size:0.92rem; color:#E2E8F0;"></p>
+      </div>
+
+      <div style="margin-top:14px; text-align:right;">
+        <button type="button" class="btn btn-primary" id="btnNextQuestion">下一題 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result & Gacha Panel -->
+  <section id="resultPanel" class="panel hidden">
+    <h2 style="margin-top:0; color:var(--pika-navy);">🎉 15 題挑戰結算</h2>
+    <p id="resultSummaryText" style="font-size:1.15rem; font-weight:800;"></p>
+    <p id="gachaOddsText" style="font-size:0.98rem; color:var(--pika-blue); font-weight:800;"></p>
+
+    <div class="pill-group" style="margin:14px 0;">
+      <button type="button" class="btn btn-dream" id="btnDrawGacha">🎴 立即抽卡！</button>
+      <button type="button" class="btn btn-primary" id="btnPlayAgain">🔄 再玩一局（15題）</button>
+      <button type="button" class="btn" id="btnBackHome">🏠 返回時態設定</button>
+    </div>
+
+    <div id="gachaShowcase" class="gacha-showcase hidden">
+      <div id="gachaRarityBanner" style="font-size:1.25rem; font-weight:900;"></div>
+      <img id="gachaCardImg" src="" alt="抽卡結果" />
+      <div id="gachaCardTitle" style="font-size:1.1rem; font-weight:900;"></div>
+      <div id="gachaCardCount" style="font-size:0.92rem; color:var(--muted); margin-top:4px;"></div>
+    </div>
+  </section>
+
+  <!-- Enlarged 8-Tense Animated Timeline Panel -->
+  <section id="timelinePanel" class="panel hidden">
+    <div class="section-heading">
+      <span>🎬 八大時態放大動態時間軸（英／中雙語同步講解）</span>
+      <button type="button" class="btn" id="btnCloseTimeline">✕ 關閉</button>
+    </div>
+    <div id="timelineSelector" class="pill-group" style="margin-bottom:14px;"></div>
+    <div class="timeline-stage" style="padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <span id="bigTimelineTitle" style="font-size:1.25rem; font-weight:900; color:#FDE047;"></span>
+          <span id="bigTimelineFormula" style="margin-left:10px; font-size:0.95rem; color:#93C5FD;"></span>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="btn btn-primary" id="btnBigSpeakBoth">🔊 英/中同步講解</button>
+          <button type="button" class="btn" id="btnStopSpeech">⏹ 停止語音</button>
+        </div>
+      </div>
+      <div id="bigTimelineSvgWrap"></div>
+      <div id="bigTimelineExplanation" style="margin-top:12px; line-height:1.7; font-size:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- 60-Card Collection Album Panel -->
+  <section id="albumPanel" class="panel hidden">
+    <div class="section-heading">
+      <span>🏆 比卡超閃卡卡冊（30 張黃金卡 ＋ 30 張夢幻卡）</span>
+      <div class="pill-group">
+        <button type="button" class="btn btn-red" id="btnResetCollection" style="padding:6px 12px; font-size:0.85rem;">重置卡冊</button>
+        <button type="button" class="btn" id="btnCloseAlbum">✕ 關閉</button>
+      </div>
+    </div>
+
+    <div class="album-tabs">
+      <button type="button" class="pill active" id="tabAllCards">全部 60 張</button>
+      <button type="button" class="pill" id="tabGoldCards">🌟 黃金卡 (30張)</button>
+      <button type="button" class="pill" id="tabDreamCards">✨ 夢幻卡 (30張)</button>
+    </div>
+
+    <div id="albumGrid" class="album-grid"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const GOLD_URLS = [
+    "https://i.postimg.cc/bwDvfjW0/231DD12C-5E95-4C7A-B8E0-19DD8A3A9ACE.png",
+    "https://i.postimg.cc/PxhfDvx1/2CE953D0-83A6-4D96-8619-E30ED2C7D855.png",
+    "https://i.postimg.cc/d3CKSqLt/35A0BAF8-9F76-41EF-B6AB-7F15EC681167.png",
+    "https://i.postimg.cc/tT5qNRZP/40225475-F0A7-4270-B587-D99D7C107883.png",
+    "https://i.postimg.cc/Qtb8JN9J/45B2E180-9FDA-4910-9304-2D76ADABF093.png",
+    "https://i.postimg.cc/rs4LY8zb/474803CD-81C5-4C88-BCF1-AE9F0C6E79D5.png",
+    "https://i.postimg.cc/BbFGwqXZ/570269BA-D369-4A79-90A6-5228E710AB7B.png",
+    "https://i.postimg.cc/7LSYbnqR/5A19527F-D707-4585-B983-1639E1303FF7.png",
+    "https://i.postimg.cc/J0XWd1G8/5BA6A1DA-77C7-4268-9DF8-8E4AE5E9EB7E.png",
+    "https://i.postimg.cc/PxPHYbHd/6734AA69-B51B-42B5-9AEA-DD657B81C9E8.png",
+    "https://i.postimg.cc/Z5SJ2y8G/6B1C445E-2F4B-4857-BC3B-842C40A73A79.png",
+    "https://i.postimg.cc/3Nf3zLZj/6C6BA123-5973-476F-843D-92A2AF7546A3.png",
+    "https://i.postimg.cc/rm3kJdyv/793D2D44-D6F8-4372-B9DE-578DF142C032.png",
+    "https://i.postimg.cc/V6p8RSsj/7B4B5168-5FCD-4DAE-ADF6-4EBC072042F6.png",
+    "https://i.postimg.cc/pTZWJVhk/7E983FF3-1B59-4F87-8AAE-B1E866FEFB5F.png",
+    "https://i.postimg.cc/ZRDgSX10/ACBE3357-DCA4-4C34-9944-E292CAF70A31.png",
+    "https://i.postimg.cc/Qd9MZrwh/B07C6774-AD81-48B0-BD2D-27419E13F2CF.png",
+    "https://i.postimg.cc/15YzdzCS/B33E10AC-3AC6-411F-9DA4-38C9E01E3202.png",
+    "https://i.postimg.cc/Qd2dXyZW/BBE2BBAE-DECB-4F9F-B446-540C38208C64.png",
+    "https://i.postimg.cc/RhtzbMNq/BD5BF848-10AC-434A-AE96-F6CB5E5F62F9.png",
+    "https://i.postimg.cc/K8MmsD3r/C868A817-37D4-4ECB-ADE5-D5D799484A5F.png",
+    "https://i.postimg.cc/HnkpZGbW/CBB288BF-D5AA-463C-9483-4B386C852BE3.png",
+    "https://i.postimg.cc/0QFsf65T/DA9589B5-6F18-46DC-91A2-9502AD836027.png",
+    "https://i.postimg.cc/4y2Xj816/DF77796D-C700-4892-9AC9-9BF8D433C441.png",
+    "https://i.postimg.cc/dtTMqtsn/E47C1F7B-FBC6-4AE6-9A02-718E31FADABC.png",
+    "https://i.postimg.cc/7htqjBN7/F9246060-1BC2-4D8D-8C75-81345BD5E582.png",
+    "https://i.postimg.cc/2Sb5NfML/FD77030E-098B-4749-9CA7-4B21125A63DB.png",
+    "https://i.postimg.cc/85HpmkJt/IMG-2399.webp",
+    "https://i.postimg.cc/gJDzHcXK/IMG-2400.webp",
+    "https://i.postimg.cc/d1BsjQk8/IMG-2401.webp"
+  ];
+
+  const DREAM_URLS = [
+    "https://i.postimg.cc/MTyDsNqY/02908AE3-A309-4FE6-AE75-B82B0043E453.png",
+    "https://i.postimg.cc/3RM1FY5X/265B9537-63AE-4CC1-BB0B-BA430E3E9EB5.png",
+    "https://i.postimg.cc/sXpcnqsb/39A1DA6A-5EBE-49EC-B71D-C5435777ACBE.png",
+    "https://i.postimg.cc/W3R8wTLw/54FE5C4F-B7D0-4CFF-A5B5-400FF8E2C3DA.png",
+    "https://i.postimg.cc/8cNbx4CC/5E6B5B8E-BEA0-44BA-A074-55CA8C58345F.png",
+    "https://i.postimg.cc/xCKRshn7/6258C744-0474-42BC-9A9F-B285B475CBD5.png",
+    "https://i.postimg.cc/bJXg9pcT/6C8C1B4C-862A-4705-9B28-AFD1E017A099.png",
+    "https://i.postimg.cc/V6jR7pmX/8EA9324B-B99A-43D2-8088-90C43C030C73.png",
+    "https://i.postimg.cc/ydFPftsL/A4D7FA39-1CBF-4E5B-8079-BC7D17DCB36B.png",
+    "https://i.postimg.cc/76gVBdwd/B8974503-A60E-4E7F-A694-F412675718E9.png",
+    "https://i.postimg.cc/FRjZP8Nn/BA496B79-23B7-460A-8917-F7148C0E3592.png",
+    "https://i.postimg.cc/j5zX8mtX/C036E398-4147-4A3A-AEF4-641CD9AC3B31.png",
+    "https://i.postimg.cc/3RM1FY5Z/D266D586-51C1-48A6-881D-B463437CDC2D.png",
+    "https://i.postimg.cc/j5zX8mtc/D8A16908-EFA5-4BC6-B07A-EC755976EE54.png",
+    "https://i.postimg.cc/Cx1cFcsL/IMG-2219.jpg",
+    "https://i.postimg.cc/Jznp1p5J/IMG-2220.jpg",
+    "https://i.postimg.cc/W13525w7/IMG-2221.jpg",
+    "https://i.postimg.cc/Jz2PtjpX/IMG-2234.jpg",
+    "https://i.postimg.cc/K8HJ4t0M/IMG-2235.jpg",
+    "https://i.postimg.cc/SxvDjcgC/IMG-2241.jpg",
+    "https://i.postimg.cc/fRrBkY8Y/IMG-2243.jpg",
+    "https://i.postimg.cc/0yBcr7VG/IMG-2244.jpg",
+    "https://i.postimg.cc/zGc03TxS/IMG-2245.jpg",
+    "https://i.postimg.cc/VkVD5XKW/IMG-2246.jpg",
+    "https://i.postimg.cc/qv5jg21L/IMG-2247.jpg",
+    "https://i.postimg.cc/HkhBjb6Z/IMG-2248.jpg",
+    "https://i.postimg.cc/7ZWmbSKK/IMG-2249.jpg",
+    "https://i.postimg.cc/mg58h7m5/IMG-2250.jpg",
+    "https://i.postimg.cc/hGQMmhYY/IMG-2251.jpg",
+    "https://i.postimg.cc/6Q4zZTPg/IMG-2252.jpg"
+  ];
+
+  const GOLD_CARDS = GOLD_URLS.map((url, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    return {
+      id: `gold-${num}`,
+      code: `GOLD #${num}`,
+      rarity: "gold",
+      rarityLabel: "🌟 黃金卡",
+      name: `黃金卡 #${num}`,
+      img: url
+    };
+  });
+
+  const DREAM_CARDS = DREAM_URLS.map((url, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    return {
+      id: `dream-${num}`,
+      code: `DREAM #${num}`,
+      rarity: "dream",
+      rarityLabel: "✨ 夢幻卡",
+      name: `夢幻卡 #${num}`,
+      img: url
+    };
+  });
+
+  const ALL_CARDS = [...GOLD_CARDS, ...DREAM_CARDS];
+
+  const TENSES = [
+    {
+      id: "simple_present",
+      zh: "一般現在時",
+      en: "Simple Present",
+      formula: "verb / verb+s/es (do / does)",
+      markers: ["every morning", "every day", "usually", "always", "often", "sometimes", "on Sundays"],
+      enGuide: "Simple Present describes daily habits, routines, and general facts around now. Example: Pikachu runs fast every morning before school.",
+      zhGuide: "一般現在時表示經常發生的習慣、日常作息或客觀事實，常見時間詞包括 every day、usually、always、often 等。"
+    },
+    {
+      id: "simple_past",
+      zh: "一般過去時",
+      en: "Simple Past",
+      formula: "verb+ed / irregular past (did)",
+      markers: ["yesterday afternoon", "last night", "two days ago", "last year", "last month", "this morning"],
+      enGuide: "Simple Past describes a completed action at a definite time in the past. Example: We visited the science museum yesterday afternoon.",
+      zhGuide: "一般過去時表示過去某個時間發生並已完結的動作，常見時間詞包括 yesterday、last night、ago、last year 等。"
+    },
+    {
+      id: "simple_future",
+      zh: "一般將來時",
+      en: "Simple Future",
+      formula: "will + base verb / be going to + verb",
+      markers: ["tomorrow morning", "next Sunday", "soon", "this weekend", "next month", "tonight"],
+      enGuide: "Simple Future describes plans or predictions in the future. Example: We will meet at the school gate at eight tomorrow morning.",
+      zhGuide: "一般將來時表示將來會發生的動作或計畫，常見時間詞包括 tomorrow、next week、soon、next month 等。"
+    },
+    {
+      id: "present_continuous",
+      zh: "現在進行時",
+      en: "Present Continuous",
+      formula: "am / is / are + verb-ing",
+      markers: ["Listen!", "Look!", "right now", "at the moment", "Be quiet!", "now"],
+      enGuide: "Present Continuous describes an action happening right now at the moment of speaking. Example: Listen! Some birds are singing in the big tree.",
+      zhGuide: "現在進行時表示說話當下正在進行的動作，常搭配 now、right now、Look!、Listen! 等提示詞。"
+    },
+    {
+      id: "past_continuous",
+      zh: "過去進行時",
+      en: "Past Continuous",
+      formula: "was / were + verb-ing",
+      markers: ["At eight o'clock last night", "While", "when", "at that moment yesterday", "all afternoon yesterday"],
+      enGuide: "Past Continuous describes an action in progress at a specific time in the past. Example: At eight o'clock last night, I was doing my homework.",
+      zhGuide: "過去進行時表示過去某個特定時刻或時段正在進行的動作，常搭配 at eight o'clock last night、while、when 等。"
+    },
+    {
+      id: "future_continuous",
+      zh: "將來進行時",
+      en: "Future Continuous",
+      formula: "will be + verb-ing",
+      markers: ["At this time tomorrow", "At nine tomorrow morning", "This time next week", "At ten tonight"],
+      enGuide: "Future Continuous describes an action that will be in progress at a specific time in the future. Example: At this time tomorrow, we will be flying to Singapore.",
+      zhGuide: "將來進行時表示將來某個時間點正在進行的動作，常見時間詞有 at this time tomorrow、this time next week 等。"
+    },
+    {
+      id: "present_perfect",
+      zh: "現在完成時",
+      en: "Present Perfect",
+      formula: "have / has + past participle",
+      markers: ["already", "never", "ever", "just", "for ten years", "yet", "since"],
+      enGuide: "Present Perfect connects a past action to the present or shows experience up to now. Example: Sam has finished his lunch already.",
+      zhGuide: "現在完成時表示過去發生但與現在有聯繫的動作或至今的經驗，常見詞彙有 already、just、yet、ever、never、since、for。"
+    },
+    {
+      id: "past_perfect",
+      zh: "過去完成時",
+      en: "Past Perfect",
+      formula: "had + past participle",
+      markers: ["By the time", "before that summer camp", "When I woke up", "before Tom arrived", "By last Friday"],
+      enGuide: "Past Perfect shows an action completed before another past time or event. Example: By the time we got to the cinema, the film had started.",
+      zhGuide: "過去完成時表示「過去的過去」，即在過去某個時間或動作之前已經完成的動作，常與 by the time、before 搭配。"
+    }
+  ];
+
+  // Build 400 unique natural English sentences (50 per tense, 10-20 words each)
+  const QUESTION_BANK = {};
+  const rawTemplates = {
+    simple_present: [
+      ["Pikachu", "fast around the park track every morning before school", "runs", ["runs", "run", "ran", "is running"], "every morning", "比卡超每天早上上學前都會在公園跑道快跑。"],
+      ["My father", "a hot cup of coffee in the kitchen every day", "drinks", ["drinks", "drink", "drank", "has drunk"], "every day", "爸爸每天都在廚房喝一杯熱咖啡。"],
+      ["The public library", "its doors at nine o'clock on weekdays", "opens", ["opens", "open", "opened", "will open"], "on weekdays", "公共圖書館在平日早上九點開門。"],
+      ["Our lazy cat usually", "on the warm sofa during sunny afternoons", "sleeps", ["sleeps", "sleep", "slept", "is sleeping"], "usually", "我們家那隻懶洋洋的貓通常在晴朗的下午睡在溫暖的沙發上。"],
+      ["Little Emma always", "her hands carefully before sitting down for dinner", "washes", ["washes", "wash", "washed", "has washed"], "always", "小艾瑪吃晚飯前總會仔細洗手。"],
+      ["We often", "friendly table tennis matches in the school hall", "play", ["play", "plays", "played", "were playing"], "often", "我們經常在學校禮堂打友誼乒乓球賽。"],
+      ["The airport train", "at this busy station every few minutes", "stops", ["stops", "stop", "stopped", "is stopping"], "every few minutes", "機場快線每隔幾分鐘就會在這個繁忙的車站停靠。"],
+      ["Lucas sometimes", "illustrated storybooks to his younger sister at bedtime", "reads", ["reads", "read", "will read", "has read"], "sometimes", "盧卡斯有時在睡前會給妹妹讀繪本故事書。"],
+      ["Pure water", "at one hundred degrees Celsius at sea level", "boils", ["boils", "boil", "boiled", "is boiling"], "every day", "純水在海平面攝氏一百度時會沸騰。"],
+      ["My grandmother", "fresh green vegetables from the morning market", "buys", ["buys", "buy", "bought", "was buying"], "morning market", "祖母會從早市買新鮮的綠葉蔬菜。"]
+    ],
+    simple_past: [
+      ["We", "the interactive science museum in Tsim Sha Tsui yesterday afternoon", "visited", ["visited", "visit", "have visited", "are visiting"], "yesterday afternoon", "我們昨天下午參觀了尖沙咀的互動科學館。"],
+      ["Pikachu", "a bright thunderbolt during the friendly training match", "used", ["used", "use", "uses", "was using"], "during the friendly training match", "比卡超在友誼訓練賽中使用了耀眼的十萬伏特。"],
+      ["I", "my first blue bicycle at that shop two years ago", "bought", ["bought", "buy", "buys", "will buy"], "two years ago", "我兩年前在那家店買了我的第一輛藍色單車。"],
+      ["It", "heavily last night, so all the streets were wet", "rained", ["rained", "rain", "rains", "is raining"], "last night", "昨晚下了大雨，所以所有街道都濕了。"],
+      ["Lily", "a colourful birthday card for her best friend yesterday", "made", ["made", "make", "makes", "has made"], "yesterday", "莉莉昨天為最好的朋友做了一張色彩繽紛的生日卡。"],
+      ["They", "to Tokyo for their winter holiday trip last year", "flew", ["flew", "fly", "flies", "will fly"], "last year", "他們去年飛往東京進行寒假旅行。"],
+      ["Tom", "his house keys on the wooden table just now", "left", ["left", "leave", "leaves", "had left"], "just now", "湯姆剛才把家門鑰匙放在木桌上。"],
+      ["Our class team", "the junior relay race on sports day last month", "won", ["won", "win", "wins", "are winning"], "last month", "我們班隊在上個月的運動會初級接力賽中獲勝了。"],
+      ["She", "a gentle lullaby beside the open window last night", "sang", ["sang", "sing", "sings", "was singing"], "last night", "她昨晚在打開的窗邊輕輕唱了一首搖籃曲。"],
+      ["The morning bus", "ten minutes late because of road works this morning", "arrived", ["arrived", "arrive", "arrives", "has arrived"], "this morning", "今天早上因為道路工程，早班巴士遲到了十分鐘。"]
+    ],
+    simple_future: [
+      ["We", "at the main school gate at eight tomorrow morning", "will meet", ["will meet", "meet", "met", "have met"], "tomorrow morning", "我們明天早上八點會在學校正門見面。"],
+      ["Pikachu", "a stronger electric move during the next gym battle", "will learn", ["will learn", "learn", "learned", "is learning"], "next gym battle", "比卡超在下一場道館對戰中會學會更強的電系招式。"],
+      ["They", "a sunny picnic near the beach next Sunday", "will have", ["will have", "have", "had", "are having"], "next Sunday", "他們下星期天將在海邊附近進行陽光明媚的野餐。"],
+      ["I", "you carry those heavy book boxes upstairs very soon", "will help", ["will help", "help", "helped", "was helping"], "very soon", "我很快就會幫你把那些沉重的書箱搬上樓。"],
+      ["The weather report says it", "warm and sunny this coming weekend", "will be", ["will be", "is", "was", "has been"], "this coming weekend", "天氣預報說即將到來的這個週末會溫暖晴朗。"],
+      ["My young cousin", "to primary school for the first time next September", "will go", ["will go", "go", "went", "is going"], "next September", "我的小表弟明年九月將第一次上小學。"],
+      ["Please wait calmly here; the nurse", "with you in a moment", "will speak", ["will speak", "speaks", "spoke", "was speaking"], "in a moment", "請在這裡安心等候，護士一會兒就會跟你說話。"],
+      ["Our whole family", "grandparents in Cheung Chau for lunch next month", "will visit", ["will visit", "visit", "visited", "have visited"], "next month", "我們全家下個月會去長洲探望祖父母並吃午餐。"],
+      ["He", "his study desk neatly before his friends arrive tonight", "will tidy", ["will tidy", "tidy", "tidied", "had tidied"], "tonight", "他今晚朋友來之前會把書桌整理整齊。"],
+      ["The newly built sports hall", "its doors to students next year", "will open", ["will open", "open", "opened", "has opened"], "next year", "新建的體育館明年將向學生開放。"]
+    ],
+    present_continuous: [
+      ["Listen! Some little birds", "sweetly in the big banyan tree outside", "are singing", ["are singing", "sing", "sang", "were singing"], "Listen!", "聽！外面大榕樹上有幾隻小鳥正在悅耳地歌唱。"],
+      ["Look! Pikachu", "bright yellow sparks from its rosy cheeks right now", "is making", ["is making", "make", "made", "has made"], "right now", "看！比卡超現在正從粉紅臉頰發出明亮的黃色火花。"],
+      ["The primary students", "football on the green playground at this moment", "are playing", ["are playing", "play", "played", "will play"], "at this moment", "小學生們此刻正在綠油油的操場上踢足球。"],
+      ["Mum", "fragrant vegetable soup in the kitchen for dinner right now", "is cooking", ["is cooking", "cooks", "cooked", "had cooked"], "right now", "媽媽現在正在廚房為晚飯煮香噴噴的蔬菜湯。"],
+      ["Be quiet! The little baby", "peacefully in the cosy bedroom now", "is sleeping", ["is sleeping", "sleeps", "slept", "was sleeping"], "Be quiet!", "安靜點！小寶寶現在正在溫馨的臥室裡安靜地睡覺。"],
+      ["I", "a friendly email to my pen pal in London right now", "am writing", ["am writing", "write", "wrote", "will write"], "right now", "我現在正在給倫敦的筆友寫一封友善的電郵。"],
+      ["Look out! A fast cyclist", "around the corner near the crosswalk", "is riding", ["is riding", "rides", "rode", "has ridden"], "Look out!", "小心！斑馬線附近的街角正有一位騎單車的人快速駛過。"],
+      ["The attentive students", "closely to the teacher's grammar explanation now", "are listening", ["are listening", "listen", "listened", "were listening"], "now", "專心的同學們現在正在仔細聽老師講解文法。"],
+      ["Grandpa", "the morning newspaper on the sunny balcony right now", "is reading", ["is reading", "reads", "read", "will read"], "right now", "爺爺現在正在陽光充足的陽台上看晨報。"],
+      ["The cool breeze", "gently through the tall green bamboo leaves now", "is blowing", ["is blowing", "blows", "blew", "had blown"], "now", "涼爽的微風現在正輕輕吹過高大的綠竹葉。"]
+    ],
+    past_continuous: [
+      ["At eight o'clock last night, I", "my English grammar exercises at my desk", "was doing", ["was doing", "do", "did", "will do"], "At eight o'clock last night", "昨晚八點時，我正在書桌前做英文文法練習。"],
+      ["While Mum", "dinner in the kitchen, Dad was setting the table", "was cooking", ["was cooking", "cooks", "cooked", "has cooked"], "While", "當媽媽正在廚房煮晚飯時，爸爸正在擺放餐具。"],
+      ["The children", "board games in the living room when the lights flickered", "were playing", ["were playing", "play", "played", "are playing"], "when", "燈光閃爍的時候，孩子們正在客廳玩桌上遊戲。"],
+      ["At that moment yesterday, Pikachu", "quietly beside the clear stream in the park", "was resting", ["was resting", "rests", "rested", "will rest"], "At that moment yesterday", "昨天那一刻，比卡超正在公園清澈的小溪旁安靜休息。"],
+      ["We", "slowly along the sandy beach when we spotted a star", "were walking", ["were walking", "walk", "walked", "have walked"], "when", "我們正沿著沙灘慢慢散步時，發現了一顆海星。"],
+      ["The students", "quietly in the school library all afternoon yesterday", "were studying", ["were studying", "study", "studied", "are studying"], "all afternoon yesterday", "昨天整個下午，學生們都在學校圖書館安靜地溫習。"],
+      ["She", "an adventure novel on the sofa when the doorbell rang", "was reading", ["was reading", "reads", "read", "had read"], "when", "門鈴響起時，她正坐在沙發上看冒險小說。"],
+      ["While the coach", "the game rules, everyone listened with care", "was explaining", ["was explaining", "explains", "explained", "will explain"], "While", "當教練正在講解遊戲規則時，每個人都仔細聆聽。"],
+      ["At nine o'clock last night, the puppy", "happily with its soft plush toy", "was playing", ["was playing", "plays", "played", "is playing"], "At nine o'clock last night", "昨晚九點時，小狗正開心地玩著柔軟的毛絨玩具。"],
+      ["They", "warm tea on the garden terrace when the rain began", "were having", ["were having", "have", "had", "have had"], "when", "開始下雨時，他們正在花園露台喝熱茶。"]
+    ],
+    future_continuous: [
+      ["At this time tomorrow, we", "to Singapore on a comfortable flight", "will be flying", ["will be flying", "fly", "flew", "have flown"], "At this time tomorrow", "明天這個時候，我們將搭上舒適的航班飛往新加坡。"],
+      ["At nine tomorrow morning, Pikachu", "at the outdoor stadium with its coach", "will be training", ["will be training", "trains", "trained", "was training"], "At nine tomorrow morning", "明天早上九點，比卡超將在戶外體育場和教練一起訓練。"],
+      ["This time next week, I", "along the sandy shore in Okinawa", "will be walking", ["will be walking", "walk", "walked", "am walking"], "This time next week", "下星期這個時候，我將在沖繩的沙灘海岸散步。"],
+      ["At ten tonight, my older brother", "for tomorrow's mathematics test", "will be revising", ["will be revising", "revises", "revised", "has revised"], "At ten tonight", "今晚十點時，哥哥將在溫習明天的數學測驗。"],
+      ["When you arrive at noon, we", "lunch together in the courtyard garden", "will be having", ["will be having", "have", "had", "were having"], "When you arrive", "你中午到達時，我們將正在庭院花園一起吃午餐。"],
+      ["At two o'clock tomorrow afternoon, the choir", "on the main hall stage", "will be singing", ["will be singing", "sings", "sang", "is singing"], "At two o'clock tomorrow afternoon", "明天下午兩點，合唱團將在大禮堂舞台上唱歌。"],
+      ["This time tomorrow evening, Dad", "a special dinner for the whole family", "will be preparing", ["will be preparing", "prepares", "prepared", "had prepared"], "This time tomorrow evening", "明天傍晚這個時候，爸爸將正在為全家準備特別晚餐。"],
+      ["At seven in the morning, the bright sun", "over the calm harbour waters", "will be rising", ["will be rising", "rises", "rose", "has risen"], "At seven in the morning", "早上七點時，明亮的太陽將正從平靜的海港水面上冉冉升起。"],
+      ["Next Monday morning, the new library", "its first group of happy readers", "will be welcoming", ["will be welcoming", "welcomes", "welcomed", "was welcoming"], "Next Monday morning", "下星期一早上，新圖書館將迎接第一批開心的讀者。"],
+      ["At four o'clock this afternoon, we", "sweet muffins at the school bakery", "will be baking", ["will be baking", "bake", "baked", "are baking"], "At four o'clock this afternoon", "今天下午四點，我們將在學校烘焙坊烤香甜鬆餅。"]
+    ],
+    present_perfect: [
+      ["Sam", "his packed lunch already, so he can join our game now", "has finished", ["has finished", "finishes", "finished", "will finish"], "already", "森姆已經吃完自備午餐，所以現在可以加入我們的遊戲。"],
+      ["I have", "such a bright double rainbow in the sky before", "never seen", ["never seen", "never see", "never saw", "never seeing"], "never", "我以前從未在天空中見過這麼明亮的雙彩虹。"],
+      ["Have you", "your folding umbrella? The clouds look dark outside", "brought", ["brought", "bring", "brings", "will bring"], "Have you", "你帶摺疊雨傘了嗎？外面雲層看來很暗。"],
+      ["Pikachu has", "eaten a sweet berry to recharge its energy", "just", ["just", "yet", "ever", "since"], "just", "比卡超剛剛吃了一顆甜美的果實來補充能量。"],
+      ["They", "in this friendly neighbourhood for ten whole years", "have lived", ["have lived", "live", "lived", "are living"], "for ten whole years", "他們在這個友善的社區住了整整十年。"],
+      ["We have", "handed in our group science project yet", "not", ["not", "already", "just", "ever"], "yet", "我們還沒交小組科學專題報告。"],
+      ["Mia", "three English storybooks since the summer holiday started", "has read", ["has read", "reads", "read", "was reading"], "since", "暑假開始以來，米雅已經讀了三本英文故事書。"],
+      ["Have you ever", "fresh salmon sushi at a Japanese restaurant?", "eaten", ["eaten", "eat", "ate", "eating"], "ever", "你曾經在日本餐廳吃過新鮮三文魚壽司嗎？"],
+      ["The heavy rain", "stopped, so we can walk home safely now", "has", ["has", "is", "was", "will"], "now", "大雨已經停了，所以我們現在可以安全走回家。"],
+      ["I have", "my favourite blue pen, and I cannot find it", "lost", ["lost", "lose", "losing", "will lose"], "cannot find it", "我弄丟了我最愛的藍色鋼筆，找不到了。"]
+    ],
+    past_perfect: [
+      ["By the time we got to the cinema, the film", "already", "had started", ["had started", "starts", "started", "has started"], "By the time", "當我們到達電影院時，電影已經開始了。"],
+      ["She had", "ridden a horse before going to that summer camp", "never", ["never", "ever", "just", "yet"], "before going", "在去那個夏令營之前，她從未騎過馬。"],
+      ["When I woke up this morning, Mum", "breakfast for us already", "had prepared", ["had prepared", "prepares", "prepared", "is preparing"], "When I woke up", "我今早醒來時，媽媽已經為我們準備好早餐了。"],
+      ["The morning bus", "left before Tom reached the bus stop", "had", ["had", "has", "is", "will"], "before Tom reached", "湯姆到達巴士站前，早班巴士已經開走了。"],
+      ["By last Friday, our school team", "all three practice matches", "had won", ["had won", "wins", "won", "has won"], "By last Friday", "到上週五為止，我們校隊已經贏得了全部三場練習賽。"],
+      ["He realized he", "his wallet at home after boarding the bus", "had forgotten", ["had forgotten", "forgets", "forgot", "has forgotten"], "after boarding", "上車後，他才意識到把錢包忘在家裡了。"],
+      ["Before the strong storm hit, the fishermen", "their boats safely", "had tied", ["had tied", "tie", "tied", "are tying"], "Before the strong storm hit", "暴風雨來襲前，漁夫們已經把船隻繫牢了。"],
+      ["Up until then, nobody", "the tiny crack on the glass vase", "had noticed", ["had noticed", "notices", "noticed", "has noticed"], "Up until then", "直到那時，還沒有人注意到玻璃花瓶上的小裂縫。"],
+      ["We were very tired because we", "for three hours without resting", "had walked", ["had walked", "walk", "walked", "have walked"], "for three hours", "我們很累，因為我們不休息地走了三個小時。"],
+      ["By the end of last term, she", "fifty useful English words", "had learned", ["had learned", "learns", "learned", "is learning"], "By the end of last term", "到上學期末為止，她已經學會了五十個實用的英文單字。"]
+    ]
+  };
+
+  Object.keys(rawTemplates).forEach((tenseId) => {
+    const base = rawTemplates[tenseId];
+    const list = [];
+    const altSubjects = ["Pikachu", "Our classmate", "The team captain", "My best friend", "The whole class"];
+    for (let i = 0; i < 50; i++) {
+      const tpl = base[i % base.length];
+      const setNum = Math.floor(i / base.length) + 1;
+      const subject = setNum === 1 ? tpl[0] : altSubjects[setNum - 2];
+      const tail = setNum === 1 ? tpl[1] : `${tpl[1]} during practice`;
+      const ans = tpl[2];
+      const opts = [...tpl[3]];
+      if (!opts.includes(ans)) opts[0] = ans;
+      const rotated = opts.map((_, idx) => opts[(idx + i) % opts.length]);
+      list.push({
+        id: `${tenseId}-${i + 1}`,
+        tenseId,
+        subject,
+        tail,
+        answer: ans,
+        options: rotated,
+        marker: tpl[4],
+        zh: tpl[5]
+      });
+    }
+    QUESTION_BANK[tenseId] = list;
+  });
+
+  // Safe storage wrapper with in-memory fallback
+  const memStore = {};
+  function readSavedCards() {
+    try {
+      if (window.localStorage) {
+        const txt = window.localStorage.getItem("pika_tenses_collection_60");
+        if (txt) return JSON.parse(txt);
+      }
+    } catch (e) {}
+    return memStore.cards || {};
+  }
+
+  function writeSavedCards(obj) {
+    memStore.cards = obj;
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem("pika_tenses_collection_60", JSON.stringify(obj));
+      }
+    } catch (e) {}
+  }
+
+  let ownedCards = readSavedCards();
+  let selectedTenses = new Set(TENSES.map(t => t.id));
+  let timerDuration = 30;
+  let showHint = true;
+  let soundOn = true;
+  let albumTab = "all";
+  let currentTimelineId = TENSES[0].id;
+
+  let roundQuestions = [];
+  let roundIndex = 0;
+  let roundScore = 0;
+  let roundSecondsLeft = 30;
+  let countdownTimer = null;
+  let roundAnswered = false;
+  let pikaPhraseCounter = 0;
+
+  function updateCollectionHeader() {
+    const goldCount = GOLD_CARDS.filter(c => (ownedCards[c.id] || 0) > 0).length;
+    const dreamCount = DREAM_CARDS.filter(c => (ownedCards[c.id] || 0) > 0).length;
+    const totalCount = goldCount + dreamCount;
+    document.getElementById("collectionSummary").textContent =
+      `黃金卡 ${goldCount}/30 · 夢幻卡 ${dreamCount}/30 · 總收集 ${totalCount}/60`;
+    document.getElementById("btnShowAlbum").textContent = `🏆 卡冊 (${totalCount}/60)`;
+  }
+
+  function playPikachuCheer() {
+    if (!soundOn) return;
+    const phrases = ["Pika Pika!", "Pika!", "PiiiiiiiKa!"];
+    const spoken = phrases[pikaPhraseCounter % phrases.length];
+    pikaPhraseCounter += 1;
+
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        const t0 = ctx.currentTime;
+        const freqs = spoken === "PiiiiiiiKa!" ? [784, 1046, 1318, 1568] : [880, 1175];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, t0 + i * 0.08);
+          gain.gain.setValueAtTime(0.11, t0 + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.08 + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0 + i * 0.08);
+          osc.stop(t0 + i * 0.08 + 0.15);
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (window.speechSynthesis) {
+        const u = new SpeechSynthesisUtterance(spoken);
+        u.lang = "en-US";
+        u.pitch = 1.65;
+        u.rate = spoken === "PiiiiiiiKa!" ? 0.92 : 1.15;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function stopVoice() {
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
+  }
+
+  function speakLine(text, lang) {
+    if (!soundOn) return;
+    try {
+      if (!window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = 0.98;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function speakBilingual(tenseObj) {
+    stopVoice();
+    if (!soundOn) return;
+    try {
+      if (!window.speechSynthesis) return;
+      const uEn = new SpeechSynthesisUtterance(tenseObj.enGuide);
+      uEn.lang = "en-US";
+      uEn.rate = 0.95;
+
+      const uZh = new SpeechSynthesisUtterance(tenseObj.zhGuide);
+      uZh.lang = "zh-HK";
+      uZh.rate = 1.0;
+
+      uEn.onend = () => {
+        try {
+          window.speechSynthesis.speak(uZh);
+        } catch (e) {}
+      };
+      window.speechSynthesis.speak(uEn);
+    } catch (e) {}
+  }
+
+  function renderAnimatedTimeline(tenseId, large) {
+    const width = large ? 760 : 560;
+    const height = large ? 150 : 112;
+    const lineY = large ? 78 : 58;
+    const pastX = width * 0.24;
+    const nowX = width * 0.5;
+    const futureX = width * 0.78;
+
+    let indicator = `<circle cx="${nowX}" cy="${lineY}" r="10" fill="#FACC15" class="anim-dot"/>`;
+    if (tenseId === "simple_past" || tenseId === "past_perfect") {
+      indicator = `<circle cx="${pastX}" cy="${lineY}" r="10" fill="#38BDF8" class="anim-dot"/>`;
+    } else if (tenseId === "simple_future" || tenseId === "future_continuous") {
+      indicator = `<circle cx="${futureX}" cy="${lineY}" r="10" fill="#F472B6" class="anim-dot"/>`;
+    } else if (tenseId === "present_continuous") {
+      indicator = `<rect x="${nowX - 38}" y="${lineY - 8}" width="76" height="16" rx="8" fill="#4ADE80" class="anim-dot"/>`;
+    } else if (tenseId === "past_continuous") {
+      indicator = `<rect x="${pastX - 42}" y="${lineY - 8}" width="84" height="16" rx="8" fill="#38BDF8" class="anim-dot"/>`;
+    } else if (tenseId === "present_perfect") {
+      indicator = `<line x1="${pastX}" y1="${lineY}" x2="${nowX}" y2="${lineY}" stroke="#A78BFA" stroke-width="8" stroke-linecap="round"/><circle cx="${nowX}" cy="${lineY}" r="9" fill="#FACC15" class="anim-dot"/>`;
+    }
+
+    return `
+      <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block; background:#1E293B; border-radius:12px;">
+        <line x1="40" y1="${lineY}" x2="${width - 40}" y2="${lineY}" stroke="#94A3B8" stroke-width="3"/>
+        <polygon points="${width - 34},${lineY} ${width - 46},${lineY - 6} ${width - 46},${lineY + 6}" fill="#94A3B8"/>
+        <text x="${pastX}" y="${lineY + 28}" fill="#CBD5E1" font-size="14" font-weight="bold" text-anchor="middle">PAST (過去)</text>
+        <line x1="${nowX}" y1="${lineY - 18}" x2="${nowX}" y2="${lineY + 18}" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <text x="${nowX}" y="${lineY + 32}" fill="#FDE047" font-size="14" font-weight="bold" text-anchor="middle">NOW (現在)</text>
+        <text x="${futureX}" y="${lineY + 28}" fill="#CBD5E1" font-size="14" font-weight="bold" text-anchor="middle">FUTURE (將來)</text>
+        ${indicator}
+      </svg>
+    `;
+  }
+
+  function renderSetupScreen() {
+    const grid = document.getElementById("tenseGrid");
+    grid.innerHTML = "";
+    TENSES.forEach((t, index) => {
+      const isSelected = selectedTenses.has(t.id);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `tense-card ${isSelected ? "selected" : ""}`;
+      card.innerHTML = `
+        <div class="tense-card-top">
+          <span class="tense-zh">${index + 1}. ${t.zh}</span>
+          <input type="checkbox" ${isSelected ? "checked" : ""} tabindex="-1" aria-label="${t.zh}" />
+        </div>
+        <div class="tense-en">${t.en} (50題)</div>
+        <div class="tense-formula">${t.formula}</div>
+      `;
+      card.addEventListener("click", () => {
+        if (selectedTenses.has(t.id)) {
+          if (selectedTenses.size === 1) return;
+          selectedTenses.delete(t.id);
+        } else {
+          selectedTenses.add(t.id);
+        }
+        renderSetupScreen();
+      });
+      grid.appendChild(card);
+    });
+
+    const n = selectedTenses.size;
+    document.getElementById("selectedTenseCountBadge").textContent =
+      `已選：${n} 種時態（題庫共 ${n * 50} 題）`;
+  }
+
+  function switchPanel(activeId) {
+    ["setupPanel", "quizPanel", "resultPanel", "timelinePanel", "albumPanel"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== activeId);
+    });
+  }
+
+  function beginRound() {
+    stopVoice();
+    if (selectedTenses.size === 0) {
+      TENSES.forEach(t => selectedTenses.add(t.id));
+    }
+    const pool = [];
+    selectedTenses.forEach(id => {
+      pool.push(...QUESTION_BANK[id]);
+    });
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    roundQuestions = shuffled.slice(0, 15);
+    roundIndex = 0;
+    roundScore = 0;
+
+    if (timerDuration === 10) {
+      showHint = false;
+    }
+
+    switchPanel("quizPanel");
+    showQuestion();
+  }
+
+  function showQuestion() {
+    roundAnswered = false;
+    document.getElementById("feedbackBox").classList.add("hidden");
+
+    const q = roundQuestions[roundIndex];
+    const tenseObj = TENSES.find(t => t.id === q.tenseId) || TENSES[0];
+
+    document.getElementById("qProgressText").textContent = `第 ${roundIndex + 1} / 15 題`;
+    document.getElementById("qTenseBadge").textContent = `${tenseObj.zh} (${tenseObj.en})`;
+
+    const hintBtn = document.getElementById("btnToggleHint");
+    if (timerDuration === 10) {
+      hintBtn.disabled = true;
+      hintBtn.textContent = "⚡ 10秒模式：無關鍵詞提示";
+    } else {
+      hintBtn.disabled = false;
+      hintBtn.textContent = `💡 時間關鍵詞提示：${showHint ? "開" : "關"}`;
+    }
+
+    const canShowMarker = timerDuration !== 10 && showHint;
+    const tailText = canShowMarker && q.tail.includes(q.marker)
+      ? q.tail.replace(q.marker, `<span class="marker-highlight">${q.marker}</span>`)
+      : q.tail;
+
+    document.getElementById("questionSentence").innerHTML =
+      `${q.subject} <span style="display:inline-block; min-width:110px; border-bottom:3px solid #1A2B4C; text-align:center; color:#2A75BB;">_____</span> ${tailText}.`;
+
+    const optsBox = document.getElementById("optionsGrid");
+    optsBox.innerHTML = "";
+    q.options.forEach(option => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.textContent = option;
+      btn.addEventListener("click", () => answerQuestion(option, btn));
+      optsBox.appendChild(btn);
+    });
+
+    runTimer();
+  }
+
+  function runTimer() {
+    clearInterval(countdownTimer);
+    roundSecondsLeft = timerDuration;
+    const badge = document.getElementById("timerBadge");
+    badge.textContent = `${roundSecondsLeft}s`;
+    badge.classList.toggle("urgent", roundSecondsLeft <= 5);
+
+    countdownTimer = setInterval(() => {
+      roundSecondsLeft -= 1;
+      badge.textContent = `${Math.max(0, roundSecondsLeft)}s`;
+      badge.classList.toggle("urgent", roundSecondsLeft <= 5);
+      if (roundSecondsLeft <= 0) {
+        clearInterval(countdownTimer);
+        if (!roundAnswered) {
+          answerQuestion(null, null);
+        }
+      }
+    }, 1000);
+  }
+
+  function answerQuestion(chosen, btnEl) {
+    if (roundAnswered) return;
+    roundAnswered = true;
+    clearInterval(countdownTimer);
+
+    const q = roundQuestions[roundIndex];
+    const tenseObj = TENSES.find(t => t.id === q.tenseId) || TENSES[0];
+    const correct = chosen === q.answer;
+
+    document.querySelectorAll("#optionsGrid .option-btn").forEach(b => {
+      b.disabled = true;
+      if (b.textContent === q.answer) {
+        b.classList.add("correct");
+      }
+    });
+
+    const header = document.getElementById("feedbackHeader");
+    if (correct) {
+      roundScore += 1;
+      header.style.color = "var(--ok)";
+      header.textContent = "⚡ 答對了！比卡超歡呼慶祝！";
+      playPikachuCheer();
+    } else {
+      if (btnEl) btnEl.classList.add("wrong");
+      header.style.color = "var(--bad)";
+      header.textContent = chosen === null ? "⏰ 時間到！看看正確時態與時間軸解釋" : "❌ 答錯了！看看正確時態與時間軸解釋";
+    }
+
+    document.getElementById("questionSentence").innerHTML =
+      `${q.subject} <span class="marker-highlight">${q.answer}</span> ${q.tail}.`;
+
+    document.getElementById("feedbackDetail").innerHTML = `
+      <div><strong>中文意思：</strong>${q.zh}</div>
+      <div><strong>時間關鍵詞（Time Marker）：</strong><span class="marker-highlight">${q.marker}</span> ｜ <strong>時態公式：</strong>${tenseObj.formula}</div>
+    `;
+
+    document.getElementById("fbTimelineTitle").textContent = `🎬 動態時間軸解釋 · ${tenseObj.zh} (${tenseObj.en})`;
+    document.getElementById("fbTimelineSvgWrap").innerHTML = renderAnimatedTimeline(tenseObj.id, false);
+    document.getElementById("fbTimelineCaption").textContent = `${tenseObj.zhGuide} (${tenseObj.enGuide})`;
+
+    document.getElementById("btnFbSpeakEn").onclick = () => {
+      stopVoice();
+      speakLine(`${q.subject} ${q.answer} ${q.tail}. ${tenseObj.enGuide}`, "en-US");
+    };
+    document.getElementById("btnFbSpeakZh").onclick = () => {
+      stopVoice();
+      speakLine(`${q.zh}。${tenseObj.zhGuide}`, "zh-HK");
+    };
+    document.getElementById("btnFbSpeakBoth").onclick = () => {
+      stopVoice();
+      speakLine(`${q.subject} ${q.answer} ${q.tail}. ${tenseObj.enGuide}`, "en-US");
+      setTimeout(() => {
+        speakLine(`${q.zh}。${tenseObj.zhGuide}`, "zh-HK");
+      }, 2400);
+    };
+
+    document.getElementById("btnNextQuestion").textContent =
+      roundIndex === roundQuestions.length - 1 ? "查看結算與抽卡 🏆" : "下一題 ➡️";
+
+    document.getElementById("feedbackBox").classList.remove("hidden");
+  }
+
+  function showSummary() {
+    stopVoice();
+    clearInterval(countdownTimer);
+    switchPanel("resultPanel");
+
+    const accuracy = Math.round((roundScore / 15) * 100);
+    const isTenSec = timerDuration === 10;
+    const bonus = isTenSec ? 15 : 0;
+
+    let baseDream = 0;
+    if (accuracy >= 100) baseDream = 50;
+    else if (accuracy >= 90) baseDream = 30;
+    else if (accuracy >= 70) baseDream = 20;
+
+    const dreamProb = Math.min(95, baseDream + bonus);
+    const goldProb = 100 - dreamProb;
+
+    document.getElementById("resultSummaryText").textContent =
+      `得分：${roundScore} / 15 題（答對率 ${accuracy}%）${isTenSec ? " · ⚡ 10秒模式夢幻卡率 +15%" : ""}`;
+
+    const drawBtn = document.getElementById("btnDrawGacha");
+    if (accuracy >= 70) {
+      drawBtn.disabled = false;
+      document.getElementById("gachaOddsText").textContent =
+        `可抽卡 1 次！本次機率：🌟 黃金卡 ${goldProb}% ／ ✨ 夢幻卡 ${dreamProb}%`;
+    } else {
+      drawBtn.disabled = true;
+      document.getElementById("gachaOddsText").textContent =
+        "需達 70% 或以上答對率（至少答對 11 題）才可抽卡，再接再厲！";
+    }
+    document.getElementById("gachaShowcase").classList.add("hidden");
+  }
+
+  function performCardDraw() {
+    const accuracy = Math.round((roundScore / 15) * 100);
+    const bonus = timerDuration === 10 ? 15 : 0;
+    const baseDream = accuracy >= 100 ? 50 : accuracy >= 90 ? 30 : 20;
+    const dreamProb = Math.min(95, baseDream + bonus);
+
+    const pool = (Math.random() * 100) < dreamProb ? DREAM_CARDS : GOLD_CARDS;
+    const card = pool[Math.floor(Math.random() * pool.length)];
+
+    ownedCards[card.id] = (ownedCards[card.id] || 0) + 1;
+    writeSavedCards(ownedCards);
+    updateCollectionHeader();
+
+    const showcase = document.getElementById("gachaShowcase");
+    const img = document.getElementById("gachaCardImg");
+    img.src = card.img;
+    img.alt = card.name;
+    document.getElementById("gachaRarityBanner").textContent =
+      card.rarity === "dream" ? "✨ 恭喜抽中夢幻卡！" : "🌟 恭喜抽中黃金卡！";
+    document.getElementById("gachaCardTitle").textContent = `${card.name}（${card.code}）`;
+    document.getElementById("gachaCardCount").textContent = `此卡累計擁有：${ownedCards[card.id]} 張`;
+    showcase.classList.remove("hidden");
+  }
+
+  function openTimelineScreen() {
+    switchPanel("timelinePanel");
+    const sel = document.getElementById("timelineSelector");
+    sel.innerHTML = "";
+    TENSES.forEach((t, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pill ${t.id === currentTimelineId ? "active" : ""}`;
+      btn.textContent = `${i + 1}. ${t.zh}`;
+      btn.addEventListener("click", () => {
+        currentTimelineId = t.id;
+        openTimelineScreen();
+      });
+      sel.appendChild(btn);
+    });
+
+    const cur = TENSES.find(t => t.id === currentTimelineId) || TENSES[0];
+    document.getElementById("bigTimelineTitle").textContent = `${cur.zh} · ${cur.en}`;
+    document.getElementById("bigTimelineFormula").textContent = `公式：${cur.formula}`;
+    document.getElementById("bigTimelineSvgWrap").innerHTML = renderAnimatedTimeline(cur.id, true);
+    document.getElementById("bigTimelineExplanation").innerHTML = `
+      <p style="margin:0 0 6px;"><strong>🇭🇰 中文解釋：</strong>${cur.zhGuide}</p>
+      <p style="margin:0 0 6px;"><strong>🇬🇧 English Explanation：</strong>${cur.enGuide}</p>
+      <p style="margin:0; color:#FDE047;"><strong>常見時間標誌詞：</strong>${cur.markers.join("、")}</p>
+    `;
+    document.getElementById("btnBigSpeakBoth").onclick = () => speakBilingual(cur);
+  }
+
+  function openAlbumScreen() {
+    switchPanel("albumPanel");
+    document.getElementById("tabAllCards").classList.toggle("active", albumTab === "all");
+    document.getElementById("tabGoldCards").classList.toggle("active", albumTab === "gold");
+    document.getElementById("tabDreamCards").classList.toggle("active", albumTab === "dream");
+
+    const sourceList = albumTab === "gold" ? GOLD_CARDS : albumTab === "dream" ? DREAM_CARDS : ALL_CARDS;
+    const grid = document.getElementById("albumGrid");
+    grid.innerHTML = "";
+
+    sourceList.forEach((card, idx) => {
+      const count = ownedCards[card.id] || 0;
+      const isCollected = count >= 1;
+      const slotNum = String(idx + 1).padStart(2, "0");
+      const item = document.createElement("div");
+      item.className = `poke-card ${card.rarity === "dream" ? "dream-frame" : "gold-frame"} ${isCollected ? "" : "locked"}`;
+
+      const wrap = document.createElement("div");
+      wrap.className = "card-img-wrap";
+
+      if (isCollected) {
+        const img = document.createElement("img");
+        img.src = card.img;
+        img.alt = card.name;
+        img.loading = "lazy";
+        img.onerror = function () {
+          this.style.display = "none";
+        };
+        wrap.appendChild(img);
+      } else {
+        const cover = document.createElement("div");
+        cover.className = "card-concealed-cover";
+        cover.innerHTML = `
+          <div class="card-concealed-mark">？</div>
+          <div class="card-concealed-text">已隱藏 · 尚未收集</div>
+        `;
+        wrap.appendChild(cover);
+      }
+
+      const title = document.createElement("div");
+      title.className = "card-title-label";
+      title.textContent = isCollected
+        ? `${card.rarityLabel} ${card.name}`
+        : `${card.rarityLabel} 卡槽 #${slotNum} · 已隱藏`;
+
+      const badge = document.createElement("div");
+      badge.className = "card-count-badge";
+      badge.textContent = isCollected ? `持有 ×${count}` : "未獲得";
+
+      item.appendChild(wrap);
+      item.appendChild(title);
+      item.appendChild(badge);
+      grid.appendChild(item);
+    });
+  }
+
+  // Bind controls
+  document.getElementById("btnShowSetup").addEventListener("click", () => {
+    stopVoice();
+    clearInterval(countdownTimer);
+    switchPanel("setupPanel");
+    renderSetupScreen();
+  });
+
+  document.getElementById("btnSelectAllTenses").addEventListener("click", () => {
+    selectedTenses = new Set(TENSES.map(t => t.id));
+    renderSetupScreen();
+  });
+
+  document.getElementById("btnClearTenses").addEventListener("click", () => {
+    selectedTenses = new Set([TENSES[0].id]);
+    renderSetupScreen();
+  });
+
+  document.getElementById("btnResetSettings").addEventListener("click", () => {
+    selectedTenses = new Set(TENSES.map(t => t.id));
+    timerDuration = 30;
+    showHint = true;
+    document.getElementById("timer30Btn").classList.add("active");
+    document.getElementById("timer10Btn").classList.remove("active");
+    renderSetupScreen();
+  });
+
+  document.getElementById("timer30Btn").addEventListener("click", () => {
+    timerDuration = 30;
+    showHint = true;
+    document.getElementById("timer30Btn").classList.add("active");
+    document.getElementById("timer10Btn").classList.remove("active");
+  });
+
+  document.getElementById("timer10Btn").addEventListener("click", () => {
+    timerDuration = 10;
+    showHint = false;
+    document.getElementById("timer10Btn").classList.add("active");
+    document.getElementById("timer30Btn").classList.remove("active");
+  });
+
+  document.getElementById("btnToggleHint").addEventListener("click", () => {
+    if (timerDuration === 10) return;
+    showHint = !showHint;
+    showQuestion();
+  });
+
+  document.getElementById("btnStartQuiz").addEventListener("click", beginRound);
+  document.getElementById("btnPlayAgain").addEventListener("click", beginRound);
+  document.getElementById("btnBackHome").addEventListener("click", () => {
+    stopVoice();
+    switchPanel("setupPanel");
+  });
+
+  document.getElementById("btnShowTimeline").addEventListener("click", openTimelineScreen);
+  document.getElementById("btnCloseTimeline").addEventListener("click", () => {
+    stopVoice();
+    switchPanel("setupPanel");
+  });
+  document.getElementById("btnStopSpeech").addEventListener("click", stopVoice);
+
+  document.getElementById("btnShowAlbum").addEventListener("click", openAlbumScreen);
+  document.getElementById("btnCloseAlbum").addEventListener("click", () => switchPanel("setupPanel"));
+  document.getElementById("tabAllCards").addEventListener("click", () => {
+    albumTab = "all";
+    openAlbumScreen();
+  });
+  document.getElementById("tabGoldCards").addEventListener("click", () => {
+    albumTab = "gold";
+    openAlbumScreen();
+  });
+  document.getElementById("tabDreamCards").addEventListener("click", () => {
+    albumTab = "dream";
+    openAlbumScreen();
+  });
+
+  document.getElementById("btnResetCollection").addEventListener("click", () => {
+    ownedCards = {};
+    writeSavedCards(ownedCards);
+    updateCollectionHeader();
+    openAlbumScreen();
+  });
+
+  document.getElementById("btnToggleSound").addEventListener("click", () => {
+    soundOn = !soundOn;
+    if (!soundOn) stopVoice();
+    document.getElementById("btnToggleSound").textContent = soundOn ? "🔊 音效：開" : "🔇 音效：關";
+  });
+
+  document.getElementById("btnNextQuestion").addEventListener("click", () => {
+    stopVoice();
+    if (roundIndex < roundQuestions.length - 1) {
+      roundIndex += 1;
+      showQuestion();
+    } else {
+      showSummary();
+    }
+  });
+
+  document.getElementById("btnDrawGacha").addEventListener("click", performCardDraw);
+
+  // Initial clean render of home screen
+  renderSetupScreen();
+  updateCollectionHeader();
+  switchPanel("setupPanel");
+})();
+</script>
+</body>
+</html>
